@@ -3,14 +3,15 @@ use std::collections::HashMap;
 const INPUT: &str = include_str!("../input.txt");
 
 fn sorted_ids(input: &str) -> Vec<i64> {
-    let mut seen: HashMap<&str, i64> = HashMap::new();
+    let mut seen: HashMap<i64, i64> = HashMap::new();
     for line in input.split('\n') {
-        *seen.entry(line).or_insert(0) += 1;
+        let id: i64 = line.parse().unwrap();
+        *seen.entry(id).or_insert(0) += 1;
     }
 
-    let mut keys: Vec<&str> = seen.keys().copied().collect();
+    let mut keys: Vec<i64> = seen.keys().copied().collect();
     keys.sort_by(|a, b| seen[b].cmp(&seen[a]));
-    keys.iter().map(|key| key.parse().unwrap()).collect()
+    keys
 }
 
 fn part1(input: &str) -> i64 {
