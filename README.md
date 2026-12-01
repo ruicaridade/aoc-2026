@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-Solutions in Go, one `package main` per day.
+Solutions in Rust, one binary crate per day in a Cargo workspace.
 
 ```sh
 make new              # scaffold today's day (e.g. day01/) from .template/
@@ -10,5 +10,6 @@ make test-all         # all days
 ```
 
 Pass `DAY=n` to target another day, e.g. `make run DAY=3`.
-Put the expected example answers in `wantPart1`/`wantPart2` at the top of `main_test.go`. If part 2 has a different
-example, put it in `example2.txt`. Inputs and examples are git-ignored.
+Put the expected example answers in `WANT_PART1`/`WANT_PART2` in the test module
+at the bottom of `src/main.rs`. If part 2 has a different example, put it in
+`example2.txt`. Inputs and examples are git-ignored.

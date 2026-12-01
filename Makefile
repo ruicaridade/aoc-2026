@@ -14,14 +14,15 @@ new:
 	@echo '$(DAY)' | grep -qE '^[0-9]+$$' || { echo "DAY must be a number" >&2; exit 1; }
 	@test ! -e $(DIR) || { echo "$(DIR) already exists" >&2; exit 1; }
 	@cp -r .template $(DIR)
+	@sed -i 's/DAYNAME/$(DIR)/' $(DIR)/Cargo.toml
 	@touch $(DIR)/input.txt $(DIR)/example.txt
 	@echo "created $(DIR) — paste your input into $(DIR)/input.txt and the example into $(DIR)/example.txt"
 
 run:
-	@go run ./$(DIR)
+	@cargo run -q --release -p $(DIR)
 
 test:
-	@go test -v ./$(DIR)
+	@cargo test -q -p $(DIR) -- --nocapture
 
 test-all:
-	@go test ./...
+	@cargo test -q --workspace
