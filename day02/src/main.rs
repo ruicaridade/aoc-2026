@@ -46,7 +46,6 @@ fn part2(input: &str) -> i64 {
         .map(|(i, c)| (c, i as i64))
         .collect();
 
-    let mut leftover = input.len();
     let mut instructions: HashMap<char, i64> = HashMap::new();
     for waypoint in input.chars() {
         *instructions.entry(waypoint).or_insert(0) += 1;
@@ -55,7 +54,7 @@ fn part2(input: &str) -> i64 {
     let mut current_waypoint = 'r';
     let mut distance_traveled = 0;
 
-    while leftover > 0 {
+    for _ in 0..input.len() {
         let mut longest_distance = 0;
         let mut target_waypoint = current_waypoint;
         for potential_waypoint in PATTERN.chars() {
@@ -75,7 +74,6 @@ fn part2(input: &str) -> i64 {
             }
         }
 
-        leftover -= 1;
         *instructions.entry(target_waypoint).or_insert(0) -= 1;
         current_waypoint = target_waypoint;
         distance_traveled += longest_distance;
